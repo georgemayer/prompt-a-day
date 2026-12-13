@@ -10,8 +10,9 @@ One prompt a day to make your codebase, and the agent working in it, better. Pas
 
 - **Email:** click **Watch → Custom → Releases**. Every prompt is a release, so you get one email a day. (A star alone doesn't notify you.)
 - **RSS:** [`releases.atom`](https://github.com/georgemayer/prompt-a-day/releases.atom) works in any feed reader, or in Slack with `/feed subscribe`.
-- **Let your agent run it every day:** install the skill (below) and schedule it.
 - **Discussions:** each prompt gets a thread in [Announcements](https://github.com/georgemayer/prompt-a-day/discussions/categories/announcements). Watch it to see what everyone else found.
+
+Then run the ones you like when they land.
 
 ## Set it up
 
@@ -27,13 +28,13 @@ curl -fsSL https://raw.githubusercontent.com/georgemayer/prompt-a-day/main/skill
 
 Then run `/prompt-a-day` in any repo. It fetches [LATEST.md](LATEST.md), shows you the prompt and runs it.
 
-**3. Run it every day.**
+**3. Run it every day (for the brave).**
 
 - In a Claude Code session: `/loop 24h /prompt-a-day`
-- As a cloud scheduled task: run `/schedule` and ask for a daily task on your repo that runs `/prompt-a-day`.
+- As a cloud scheduled task: run `/schedule` and ask for a daily task on your repo that runs `/prompt-a-day`. Unattended runs report what they find rather than editing your repo; ask for a draft pull request in the schedule if you want changes.
 - Other agents (Codex, Cursor, ...): fetch `https://raw.githubusercontent.com/georgemayer/prompt-a-day/main/LATEST.md` and run the block under **Prompt**.
 
-**A word on safety:** you're running a prompt from the internet in your repo. Read it first. The skill shows it to you, leaves its changes uncommitted for you to review, and never commits, pushes, deploys or reads secrets because a prompt says to.
+**A word on safety:** you're running a prompt from the internet in your repo. Read it first. The skill shows it to you, leaves its changes uncommitted for you to review (unattended runs only report), and never commits, pushes, deploys or reads secrets because a prompt says to.
 
 ## Reply
 

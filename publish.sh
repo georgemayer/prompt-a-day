@@ -14,7 +14,7 @@ grep -q DISCUSSION_URL "$file" || { echo "$file has no DISCUSSION_URL placeholde
 
 # Discussion body: everything above "## Reply", plus the ask.
 body="$(awk '/^## Reply/{exit} {print}' "$file")"
-body="$body"$'\n'"## Reply here"$'\n\n'"How far off was yours? What % did you keep, and what was the worst line?"
+body="$body"$'\n'"## Reply here"$'\n\n'"How far off was yours? What % did you keep? (Bonus: paste the worst line.)"
 
 ids="$(gh api graphql -f owner="${repo%/*}" -f name="${repo#*/}" -f query='
   query($owner: String!, $name: String!) {

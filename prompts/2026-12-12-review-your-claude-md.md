@@ -9,24 +9,21 @@ Ask your agent this right now, then come back and tell us how far off your CLAUD
 ```text
 Review this repo's agent instruction files (CLAUDE.md at the root and in subdirectories, .claude/CLAUDE.md, AGENTS.md, and any files they import) against Anthropic's latest guidance on prompting and on writing CLAUDE.md. Use web search to find the current versions, starting with code.claude.com/docs/en/memory and Anthropic's Claude prompting best-practices page. Don't rely on what you remember: the guidance changes.
 
-Then tell me what is superfluous, counterproductive or inaccurate, quoting the lines where it matters:
+Tell me what is superfluous, counterproductive or inaccurate, quoting the lines where it matters:
 
-1. Inaccurate: commands, paths, scripts or rules that no longer match the repo. Check each one against the code.
+1. Inaccurate: commands, paths, scripts or rules that no longer match the repo. Check them against the code.
 2. Superfluous: what you would do anyway by default, what duplicates other docs, and what only matters to one area (that belongs in a nested CLAUDE.md, a doc or a skill).
 3. Counterproductive: shouting (ALL CAPS, NEVER, CRITICAL) where plain wording would do, vague rules, contradictions, rules with no reason given, and anything that costs context in every session for little gain.
-4. Missing: what you had to work out this session that one line would have saved.
 
 Score it: what % of the file would you keep as is?
 
-Then propose a rewritten, shorter file, and end it with a maintenance section:
-- a "Last reviewed: <today's date>" line;
-- an instruction that when that date is four or more weeks old, the agent finishes its current task and then reruns this review as its own change: check the file against Anthropic's current guidance, check every command and path against the repo, remove what is stale, update the date, and add a dated line to a short change log at the bottom.
+Then offer to write a shorter version (only write it if I say yes), and suggest one line to add at the top: "Last reviewed: <today's date>. If this is four or more weeks old, rerun this review after your current task."
 
-Show me the diff and don't commit it. Finish with a two-line summary I can paste: how far off the file was (the % you kept) and the single biggest fix.
+Don't commit anything.
 ```
 
 ## Reply
 
-Paste your two-line summary in today's discussion: https://github.com/georgemayer/prompt-a-day/discussions/1
+What % did you keep? Reply in today's discussion: https://github.com/georgemayer/prompt-a-day/discussions/1
 
-What % did you keep, and what was the worst line?
+(Bonus: paste the worst line.)
