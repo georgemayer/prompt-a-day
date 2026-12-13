@@ -1,29 +1,28 @@
-# Prompt a Day · 2026-12-12 · Review your CLAUDE.md
+# Prompt a Day · 2026-12-13 · Permissions and hooks
 
-**Why:** your CLAUDE.md is loaded into every session. Every stale command, shouted rule and one-off note costs context and steers the agent wrong, and nobody re-reads the file once it's written.
+**Why:** every "always allow" you click adds a rule, and nobody reviews them. Over a few months you end up with wildcards that let the agent run almost anything, one-off commands with tokens pasted into them, and rules in CLAUDE.md that a hook could enforce for real.
 
-Ask your agent this right now, then come back and tell us how far off your CLAUDE.md was. (Mine was terrible lol)
+When we ran this on our own repo it found three API tokens sitting in plain text in our permission rules. Ask your agent this, then come back and tell us the most useful thing it found.
 
 ## Prompt
 
 ```text
-Review this repo's agent instruction files (CLAUDE.md at the root and in subdirectories, .claude/CLAUDE.md, AGENTS.md, and any files they import) against Anthropic's latest guidance on prompting and on writing CLAUDE.md. Use web search to find the current versions, starting with code.claude.com/docs/en/memory and Anthropic's Claude prompting best-practices page. Don't rely on what you remember: the guidance changes.
+Audit how this repo configures its coding agent. Read every layer that applies: project .claude/settings.json and settings.local.json, user ~/.claude/settings.json, any managed settings, hook scripts, and the rules in CLAUDE.md/AGENTS.md (or your agent's equivalents). Read only; change nothing, and never print secret values (give file:line).
 
-Tell me what is superfluous, counterproductive or inaccurate, quoting the lines where it matters:
+Report, ranked by severity, with file:line for each:
+1. Secrets or tokens pasted into allow rules or hooks.
+2. Permissions broader than needed: wildcard interpreters (bash, python, node), git push/force, deploys, cloud writes, rm -rf, curl, unscoped Write/Edit, empty deny list. Say what to narrow them to.
+3. Stale one-off rules to delete.
+4. Read-only commands that are safe to allow, only if not already covered.
+5. Mechanically checkable rules in the docs (protected files, forbidden commands, required checks) that should be a PreToolUse/PostToolUse hook. Skip rules that need judgment, and skip formatting hooks if the repo says formatting is not enforced. Check the repo's lint config and git history for evidence a rule is broken.
 
-1. Inaccurate: commands, paths, scripts or rules that no longer match the repo. Check them against the code.
-2. Superfluous: what you would do anyway by default, what duplicates other docs, and what only matters to one area (that belongs in a nested CLAUDE.md, a doc or a skill).
-3. Counterproductive: shouting (ALL CAPS, NEVER, CRITICAL) where plain wording would do, vague rules, contradictions, rules with no reason given, and anything that costs context in every session for little gain.
+End with the exact JSON edits for each file, as a diff. Keep it under one page.
 
-Score it: what % of the file would you keep as is?
-
-Then offer to write a shorter version (only write it if I say yes), and suggest one line to add at the top: "Last reviewed: <today's date>. If this is four or more weeks old, rerun this review after your current task."
-
-Don't commit anything.
+Finish with one line I can share: the most useful thing you found.
 ```
 
 ## Reply
 
-What % did you keep? Reply in today's discussion: https://github.com/georgemayer/prompt-a-day/discussions/1
+What was the most useful thing it found? (Bonus: how many rules did you delete?)
 
-(Bonus: paste the worst line.)
+Reply in today's discussion: https://github.com/georgemayer/prompt-a-day/discussions/2
