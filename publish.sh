@@ -12,9 +12,8 @@ title="$(head -n1 "$file" | sed 's/^# //')"
 
 grep -q DISCUSSION_URL "$file" || { echo "$file has no DISCUSSION_URL placeholder" >&2; exit 1; }
 
-# Discussion body: everything above "## Reply", plus the ask.
-body="$(awk '/^## Reply/{exit} {print}' "$file")"
-body="$body"$'\n'"## Reply here"$'\n\n'"How far off was yours? What % did you keep? (Bonus: paste the worst line.)"
+# Discussion body: the whole file, minus the line that links back to the discussion itself.
+body="$(grep -v DISCUSSION_URL "$file" | sed 's/^## Reply$/## Reply here/')"
 
 ids="$(gh api graphql -f owner="${repo%/*}" -f name="${repo#*/}" -f query='
   query($owner: String!, $name: String!) {
