@@ -27,6 +27,6 @@ Show me the diff and don't commit it. Finish with a two-line summary I can paste
 
 ## Reply
 
-Paste your two-line summary in today's discussion: DISCUSSION_URL
+Paste your two-line summary in today's discussion: https://github.com/georgemayer/prompt-a-day/discussions/1
 
 What % did you keep, and what was the worst line?
