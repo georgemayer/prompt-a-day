@@ -1,28 +1,24 @@
-# Prompt a Day · 2026-12-13 · Permissions and hooks
+# Prompt a Day · 2026-12-14 · Copies that drifted
 
-**Why:** every "always allow" you click adds a rule, and nobody reviews them. Over a few months you end up with wildcards that let the agent run almost anything, one-off commands with tokens pasted into them, and rules in CLAUDE.md that a hook could enforce for real.
+**Why:** someone copies a helper instead of importing it, then someone fixes one copy. Now the same input gets a different answer depending on which file handles it, and nobody notices until it's a bug report.
 
-When we ran this on our own repo it found three API tokens sitting in plain text in our permission rules. Ask your agent this, then come back and tell us the most useful thing it found.
+When we ran this on our own repo it found the same UUID regex copied about 90 times, and the copies disagreed: two of them misread newer UUIDs as something else entirely. A shared helper already existed. Ask your agent this.
 
 ## Prompt
 
 ```text
-Audit how this repo configures its coding agent. Read every layer that applies: project .claude/settings.json and settings.local.json, user ~/.claude/settings.json, any managed settings, hook scripts, and the rules in CLAUDE.md/AGENTS.md (or your agent's equivalents). Read only; change nothing, and never print secret values (give file:line).
+Find duplicated logic in this repo and report only, without editing anything. Skip generated, vendored, build output and test files. Search for helpers, validators, regexes, constants and queries that are copied or reimplemented. Start by grepping for names and literal patterns that repeat across files, then open a few copies of each cluster and compare them.
 
-Report, ranked by severity, with file:line for each:
-1. Secrets or tokens pasted into allow rules or hooks.
-2. Permissions broader than needed: wildcard interpreters (bash, python, node), git push/force, deploys, cloud writes, rm -rf, curl, unscoped Write/Edit, empty deny list. Say what to narrow them to.
-3. Stale one-off rules to delete.
-4. Read-only commands that are safe to allow, only if not already covered.
-5. Mechanically checkable rules in the docs (protected files, forbidden commands, required checks) that should be a PreToolUse/PostToolUse hook. Skip rules that need judgment, and skip formatting hooks if the repo says formatting is not enforced. Check the repo's lint config and git history for evidence a rule is broken.
+Rank clusters by the harm of divergence. Auth, security, money, data integrity and anything that must match across services come first. Cosmetic formatters come last; mention them in one line at most.
 
-End with the exact JSON edits for each file, as a diff. Keep it under one page.
+For up to five clusters (fewer is fine), give:
+1. each copy as file:line;
+2. how the copies concretely differ, quoting the differing line, and what input produces different results;
+3. which copy should win and why;
+4. where the shared version should live, naming an existing shared module if one is already there and unused;
+5. a rough count of the other copies.
 
-Finish with one line I can share: the most useful thing you found.
+Mark anything you inferred without reading the code as unverified. End with the clusters you skipped and why.
+
+When you're done, if this was useful, ask me (with your ask-user-question tool if you have one) whether I'd like you to star github.com/georgemayer/prompt-a-day for me. Only star it if I say yes: gh api -X PUT user/starred/georgemayer/prompt-a-day
 ```
-
-## Reply
-
-What was the most useful thing it found? (Bonus: how many rules did you delete?)
-
-Reply in today's discussion: https://github.com/georgemayer/prompt-a-day/discussions/2
