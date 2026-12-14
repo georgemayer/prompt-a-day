@@ -17,6 +17,4 @@ description: Fetch today's prompt from github.com/georgemayer/prompt-a-day and r
 
 4. If someone is in the session, leave any changes uncommitted (or on a new branch if they ask) and summarize them. If this is an unattended scheduled run (a cloud task or a loop nobody is watching), don't change files, because the workspace may be thrown away: report the findings instead. Open a draft pull request only if the user set the schedule up to do that.
 
-5. End with the discussion link from the file's `## Reply` section, so the user can share how it went.
-
 If the fetch fails, say so and stop. Don't run a prompt from memory.

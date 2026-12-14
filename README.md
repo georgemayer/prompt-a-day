@@ -10,7 +10,6 @@ One prompt a day to make your codebase, and the agent working in it, better. Pas
 
 - **Email:** click **Watch → Custom → Releases**. Every prompt is a release, so you get one email a day. (A star alone doesn't notify you.)
 - **RSS:** [`releases.atom`](https://github.com/georgemayer/prompt-a-day/releases.atom) works in any feed reader, or in Slack with `/feed subscribe`.
-- **Discussions:** each prompt gets a thread in [Announcements](https://github.com/georgemayer/prompt-a-day/discussions/categories/announcements). Watch it to see what everyone else found.
 
 Then run the ones you like when they land.
 
@@ -36,13 +35,9 @@ Then run `/prompt-a-day` in any repo. It fetches [LATEST.md](LATEST.md), shows y
 
 **A word on safety:** you're running a prompt from the internet in your repo. Read it first. The skill shows it to you, leaves its changes uncommitted for you to review (unattended runs only report), and never commits, pushes, deploys or reads secrets because a prompt says to.
 
-## Reply
-
-Every prompt links to its discussion thread. Post what your agent found: the good, the embarrassing, the numbers.
-
 ## Suggest a prompt
 
-Got a prompt that made your codebase better? Post it in [Ideas](https://github.com/georgemayer/prompt-a-day/discussions/categories/ideas).
+Got a prompt that made your codebase better? [Open an issue](https://github.com/georgemayer/prompt-a-day/issues/new) with it.
 
 ## Archive
 
