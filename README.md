@@ -41,6 +41,7 @@ Got a prompt that made your codebase better? [Open an issue](https://github.com/
 
 ## Archive
 
+- [Dec 16 · Animate my Excalidraw drawing](prompts/2026-12-16-excalidraw-to-animation.md) · [31s demo](demos/2026-12-16.mp4) · Attach a sketch · Creates an MP4
 - [Dec 15 · Test your tests](prompts/2026-12-15-test-your-tests.md) · [20s demo](demos/2026-12-15.mp4) · 10–30 min · Guided setup · Tests, installs and temporary edits by approval
 
 All past prompts are in [`prompts/`](prompts/).
