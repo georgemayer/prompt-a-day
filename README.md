@@ -41,4 +41,6 @@ Got a prompt that made your codebase better? [Open an issue](https://github.com/
 
 ## Archive
 
+- [Dec 15 · Test your tests](prompts/2026-12-15-test-your-tests.md) · [20s demo](demos/2026-12-15.mp4) · 10–30 min · Guided setup · Tests, installs and temporary edits by approval
+
 All past prompts are in [`prompts/`](prompts/).
